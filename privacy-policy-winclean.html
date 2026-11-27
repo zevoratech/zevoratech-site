@@ -1,76 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WinClean Pro Privacy Policy — ZevoraTech</title>
+<meta name="description" content="Privacy policy for WinClean Pro, a Windows cleaning utility by ZevoraTech. It works on your PC and does not send your files, programs or settings anywhere.">
+<link rel="canonical" href="https://www.zevoratech.in/privacy-policy-winclean.html">
 <style>
-  :root { --bg:#f6f8fc; --fg:#0e1a2b; --muted:#51627a; --card:#fff; --line:#d5dde9; --accent:#1f63d6; }
+  :root { --bg:#f6f8fb; --card:#fff; --text:#14212b; --muted:#566674; --accent:#0b5fa5; --line:#d8e2ec; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#0b1522; --fg:#e6edf7; --muted:#9fb0c7; --card:#111e2e; --line:#243447; --accent:#4c9aff; }
+    :root { --bg:#0e1620; --card:#17232f; --text:#e8eef4; --muted:#a3b2c0; --accent:#8cc4ff; --line:#2b3a48; }
   }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:2rem; margin:0 0 4px; }
-  h2 { font-size:1.15rem; margin:32px 0 8px; }
-  p, li { color:var(--fg); }
-  .meta { color:var(--muted); margin:0 0 24px; }
-  a { color:var(--accent); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:.95rem; }
-  th { color:var(--muted); font-weight:600; }
-  .wrap { overflow-x:auto; }
-  .back { display:inline-block; margin-bottom:20px; color:var(--muted); text-decoration:none; font-size:.9rem; }
-  .back:hover { color:var(--accent); }
-  .foot-note { color:var(--muted); font-size:.85rem; margin-top:40px; border-top:1px solid var(--line); padding-top:16px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; }
+  header a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  main { padding-bottom: 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:18px 0; }
+  h1 { font-size: 1.8rem; line-height:1.25; margin: 18px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  p, li { margin: 6px 0; overflow-wrap: anywhere; }
+  ul { padding-left: 22px; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  a { color: var(--accent); }
+  footer { padding: 10px 20px 40px; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
+<header><a href="index.html">ZevoraTech</a> &nbsp;/&nbsp; <a href="products.html">Products</a></header>
 <main>
-  <a class="back" href="products.html">&larr; Back to ZevoraTech</a>
   <h1>WinClean Pro Privacy Policy</h1>
-  <p class="meta">App: WinClean Pro (Windows desktop) · Developer: ZevoraTech · Last updated: 26 September 2026</p>
+  <p class="muted">Published by ZevoraTech (<a href="https://zevoratech.in">zevoratech.in</a>) · Contact: <a href="mailto:info@zevoratech.in">info@zevoratech.in</a><br>Last updated: 27 November 2026</p>
 
   <div class="card">
-    <p><strong>In short:</strong> WinClean Pro runs entirely on your PC. It has no accounts, no license activation, no internet connection, no analytics, and no advertising. It never sends anything from your computer to ZevoraTech or anyone else.</p>
+    <h2>The short version</h2>
+    <p>WinClean Pro works on your PC and keeps what it finds on your PC. It has no account, no advertising and no analytics or crash-reporting service, and it does not send your files, your installed programs or your settings to ZevoraTech or to anyone else.</p>
+    <p>WinClean Pro itself makes one network request, and it is a request, not a report: once a day at most it asks github.com whether a newer version of WinClean Pro has been published. GitHub can see this PC's IP address and the WinClean Pro version number in that request, and nothing about your files, programs or settings is sent. You are told about it the first time you open the program, nothing is requested before then, and you can switch it off (Settings, or the "Turn off" button on that first notice). Nothing is downloaded or installed unless you click.</p>
+    <p>Two Windows components also use the network when you press their button: winget (the Windows Package Manager) doing its own package lookups against Microsoft's package repository when you check for or apply software updates, and the Windows Update service being asked which driver updates it would offer when you check for driver updates. All three are explained in full below, because they are the places where "nothing leaves your PC" would be an overstatement.</p>
+    <p>One optional feature keeps a small helper running while you are signed in: Auto-clear on browser close. It is off until you turn it on, it never uses the network, and section 4 explains exactly what it does.</p>
   </div>
 
-  <h2>1. What the app does on your device</h2>
-  <p>WinClean Pro scans your PC for temporary files, junk, and duplicate files, and helps you clean them up safely. All scanning, analysis, and cleanup happens locally, using your device's own file system and a local database stored on your PC. Nothing about what it finds — file names, paths, disk contents, or usage patterns — is transmitted anywhere.</p>
+  <div class="card">
+    <h2>1. What WinClean Pro looks at on your PC</h2>
+    <p>To do its job, WinClean Pro reads the following. All of it happens locally.</p>
+    <ul><li>Temporary files, caches, logs, crash dumps and similar leftovers (including browser caches and, if you choose to clean them, browser history and cookies). It lists paths and sizes. It does not read or keep the contents of your documents.</li><li>Duplicate finder: for the folders you pick, it reads file contents in order to compare them (a SHA-256 hash). Those comparison hashes are held in memory while you review the results and are not saved.</li><li>The list of installed programs (from the Windows registry and installed app packages), so the uninstaller can show them and look for leftovers.</li><li>Startup entries, services, scheduled tasks and right-click (shell) extensions, including whether each program is digitally signed. The signature check runs on your PC with online certificate lookups switched off.</li><li>Registry entries, only when you turn on Advanced mode and run the registry cleaner.</li><li>Browser extension lists (the extension's own manifest file), so it can flag extensions with broad permissions. Nothing is uploaded and no page is visited.</li><li>Disk usage figures for your drives and folders.</li><li>Power plans (through the Windows powercfg tool) and the Windows visual-effects setting, so the Performance optimizer can show what is currently set.</li><li>Privacy protection: the same browser and Windows locations as above, plus the Run box, File Explorer address-bar and File Explorer search histories in your own registry. WinClean lists counts and sizes and, when you clear them, saves each registry entry to a .reg backup first. It never reads or touches saved passwords, logins, bookmarks or autofill. Cleared browser files are held in the quarantine (see section 2) for the recovery window, so they remain on this PC, inside the WinClean folder, until it ends. The registry histories are saved as .reg backups, which stay until they are cleaned up after four times the recovery window.</li><li>System info: the Windows edition and build, processor name, installed memory, graphics adapter names, drive sizes and live processor and memory load, read from Windows on this PC. Nothing is saved or sent.</li><li>Recover files: the names, original folders, dates and sizes of what is in the Windows Recycle Bin, listed by Windows itself. Restoring asks Windows to put an item back.</li><li>Disk, battery and network: the health status Windows reports for each drive (through Windows PowerShell), battery capacity (through the Windows powercfg tool), and your network adapters and current Wi-Fi connection (through the Windows netsh tool): adapter names, local addresses and, for Wi-Fi, the network name and signal. Saved Wi-Fi passwords are not read. Each part is read only when you press its button.</li><li>Restore points: the list of existing System Restore points, through Windows PowerShell.</li></ul>
+  </div>
 
-  <h2>2. No internet connection</h2>
-  <p>WinClean Pro does not connect to the internet for any reason. It doesn't check for updates automatically, doesn't validate a license or account, doesn't send crash reports, and doesn't use analytics or advertising SDKs of any kind. If you download a newer version in future, that's a separate manual download from us — the app itself makes no network requests on its own.</p>
+  <div class="card">
+    <h2>2. What WinClean Pro stores on your PC</h2>
+    <p><strong>WinClean Pro keeps its own records in a data folder:</strong></p>
+    <ul><li>Installed copy:  %LOCALAPPDATA%\WinCleanPro</li><li>Portable copy:   a "Data" folder next to the program</li></ul>
+    <p><strong>The folder holds:</strong></p>
+    <ul><li>An activity log (a local SQLite database, winclean.db). For every action it records what was done, when, the file or item involved, its size and whether it can be restored. This is what powers Undo and the Activity page.</li><li>The quarantine folder. Items you remove are moved here, not deleted, and stay restorable until their recovery window ends (7 days by default; you can change it). Its index in the same database records each item's original location, size and a SHA-256 checksum of smaller files, used only to check that a restore is intact.</li><li>Registry backups: .reg files exported before any registry change.</li><li>A plain-text log file (winclean.log) used to diagnose problems, and a short report if the program fails to start.</li><li>settings.json, your settings, in a plain file you can read and edit. This includes which browsers and data types you chose for Auto-clear, if you use it, and your choices about checking for new versions (the switch, the last check time, a skipped version).</li><li>An Updates folder holding the last two WinClean Pro installers you chose to download, if any.</li></ul>
+    <p>This data never leaves your PC unless you copy it somewhere yourself. You can delete any of it at any time. Removing quarantined items means they can no longer be restored.</p>
+    <p>Uninstalling WinClean Pro removes the program but deliberately leaves this data folder in place, so the record of what it did (and anything still recoverable) is not lost. Delete the folder yourself if you want it gone.</p>
+  </div>
 
-  <h2>3. No accounts or license keys</h2>
-  <p>WinClean Pro doesn't require you to sign in, create an account, or activate a license key to use it. There is nothing to register, and we have no record of who has installed or is using the app.</p>
+  <div class="card">
+    <h2>3. Network activity</h2>
+    <p>WinClean Pro's own code contains no telemetry and no analytics, and it does not report anything about you or your PC to anyone. It does make one kind of request of its own, described first below: the check for a newer version of WinClean Pro. Beyond that, two things can use the network: the Software updater and the Driver updater.</p>
+    <p>Checking for a new version of WinClean Pro (on by default, after a first-run notice):</p>
+    <ul><li>What is requested: an ordinary HTTPS request for a small file (winclean-version.json) from the WinClean Pro release page at github.com (github.com/zevoratech/winclean-pro). GitHub passes it on to its own file-storage servers, so both github.com and GitHub's storage servers (githubusercontent.com) can see this PC's IP address, the time, and the program name and version number that WinClean Pro puts in the request (for example "WinClean-Pro/0.5.0"). The domain name is also visible to whoever answers this PC's DNS lookups. Nothing about your files, programs, settings or activity is sent. WinClean Pro has no control over what GitHub records; see GitHub's own privacy statement.</li><li>When: at most once a day, about twenty seconds after WinClean Pro opens, and not until you have seen the first-run notice and chosen OK. It waits while a scan, clean or update is running. It never runs in the scheduled automatic clean or in the browser-close helper. The "Check now" button in Settings does it on request.</li><li>What it does with the answer: compares the version number with the one you have. If a newer one exists it shows a banner with what changed. It does not download or install anything until you click. You can choose "Remind me later" or "Skip this version".</li><li>Downloading: only when you click "Download and install", only from the WinClean Pro release page on github.com (and the GitHub storage servers it redirects to, over HTTPS; any other address is refused), into the Updates folder in the data folder. The file is checked against its published SHA-256 before it is offered to run, and deleted if it does not match. The installer is never run silently. Builds whose installer is not yet code-signed, and the portable build, do not download it themselves: they open the release page in your browser instead, and what your browser then sends is between your browser and GitHub.</li><li>What is kept on this PC: the time of the last check, any version you skipped and any reminder time (in settings.json), and the last two installers you downloaded (in the Updates folder), so you can go back to the previous version if you need to.</li><li>Turning it off: untick the switch under "Updates to WinClean Pro itself" in Settings, or press "Turn off" on the first-run notice. Nothing is then requested until you press "Check now".</li></ul>
+    <p>Two other things can use the network: the Software updater and the Driver updater.</p>
+    <p><strong>Software updater:</strong></p>
+    <ul><li>When you press Check, or apply an update, WinClean Pro runs winget, the Windows Package Manager that comes with Windows.</li><li>winget performs its own package lookups against Microsoft's package repository, and, when you apply an update, downloads that update's installer from the program's publisher. That network traffic is winget's, not WinClean Pro's. It is governed by Microsoft's and each publisher's own terms and privacy policies, and WinClean Pro has no control over, or copy of, what winget sends.</li><li>This happens only when you ask for it. WinClean Pro never runs winget in the background or on a schedule.</li></ul>
+    <p><strong>Driver updater:</strong></p>
+    <ul><li>When you press Check for driver updates, WinClean Pro asks the Windows Update service (through the Windows Update Agent that is part of Windows) which drivers it would offer for this PC. Windows Update contacts Microsoft's servers to answer, and what it sends is Windows' own doing, governed by Microsoft's terms and privacy policy. WinClean Pro has no control over, or copy of, that traffic.</li><li>It only asks. WinClean Pro never downloads or installs a driver; it lists what Windows Update reports and points you to Windows Update or your PC maker.</li><li>This happens only when you ask for it, from the Driver updater page or the Health check page. It never runs in the background or on a schedule.</li></ul>
+    <p><strong>Other things to be aware of:</strong></p>
+    <ul><li>When you run an uninstaller from WinClean Pro, that uninstaller is the program's own and may do its own network activity.</li><li>Links inside WinClean Pro (this website, an email address) open in your own browser or mail app, and only when you click them.</li><li>The automatic cleaning feature is an ordinary Windows scheduled task that runs WinClean Pro on your PC. It does not use the network.</li><li>Buttons that say "Open Windows Update", "System Protection" or "System Restore" open those Windows windows. What they do afterwards is Windows'.</li><li>The pages added in 0.4.0 (Privacy protection, System info, Recover files, Disk, battery and network, Restore points and Auto-clear) do not use the network.</li></ul>
+  </div>
 
-  <h2>4. Safety features (quarantine and restore points)</h2>
-  <p>Before WinClean Pro deletes anything, it can move items to a local quarantine area and/or create a Windows system restore point, so cleanup actions can be undone if needed. This is purely a local safety mechanism — quarantined files and restore points stay on your PC and are never uploaded anywhere.</p>
+  <div class="card">
+    <h2>4. The browser-close helper (opt-in)</h2>
+    <p>Auto-clear on browser close is off by default. If you turn it on, WinClean Pro adds one sign-in entry for your Windows account only (under Startup, HKEY_CURRENT_USER, no administrator rights and no Windows service). At each sign-in it starts a small background copy of WinClean Pro with no window and an icon near the clock.</p>
+    <ul><li>What it reads: the names of the programs currently running, every few seconds, only to see whether a browser you chose is still open. The names are compared in memory and are not saved or sent.</li><li>What it does: when a chosen browser has been closed for a few seconds (a crash counts as closed), it clears only the data types you ticked for that browser: cache, history and cookies. Everything goes through the same safety layer as a normal clean, so it lands in Recoverable items for the recovery window (7 days by default) and is written to the activity log. It never touches passwords, saved logins, bookmarks or autofill.</li><li>What it does not do: it does not use the network, does not run when nobody is signed in, and does not run for browsers you did not choose. A browser that keeps running in the background does not count as closed.</li><li>Turning it off: switch it off on the Auto-clear page and the helper stops within a few seconds and the sign-in entry is removed. You can also end it from its icon, or remove the entry in Task Manager under Startup apps. Uninstalling WinClean Pro removes the entry for the account that runs the uninstaller.</li></ul>
+  </div>
 
-  <h2>5. Reports you export</h2>
-  <p>If you use the cleanup report export feature, the CSV or text file it generates is saved wherever you choose on your own PC. WinClean Pro does not send that report anywhere on your behalf — it's yours to keep, share, or delete as you like.</p>
+  <div class="card">
+    <h2>5. What we do not do</h2>
+    <ul><li>We do not collect, receive or sell your personal information. We never receive it, because WinClean Pro does not send it.</li><li>There are no accounts, no sign-in, no advertising and no bundled third-party offers.</li><li>We do not track how you use the program.</li></ul>
+  </div>
 
-  <h2>6. Scheduled cleaning</h2>
-  <p>If you turn on scheduled cleaning, WinClean Pro uses the Windows Task Scheduler to run cleanup automatically at the times you set. This runs entirely on your device; no data about the schedule or its results leaves your PC.</p>
+  <div class="card">
+    <h2>6. Children</h2>
+    <p>WinClean Pro is a general-purpose utility and does not knowingly collect information from anyone, including children.</p>
+  </div>
 
-  <h2>7. Sharing</h2>
-  <p>We do not sell, rent, or share your data — because we don't collect or receive any. The app has no mechanism to send anything to ZevoraTech.</p>
+  <div class="card">
+    <h2>7. Changes to this policy</h2>
+    <p>If a future version changes any of the above, this policy will be updated before that version is released, and the "Last updated" date will change. The copy shown inside the program always matches the version you have installed.</p>
+  </div>
 
-  <h2>8. Children</h2>
-  <p>WinClean Pro is a general-purpose utility and is not directed at children under 13. We do not knowingly collect data from anyone, of any age — the app doesn't collect data from anyone at all.</p>
-
-  <h2>9. Your choices</h2>
-  <p>You can uninstall WinClean Pro at any time to remove it and its local database from your PC. Quarantined files and restore points can be managed or removed from within the app or through standard Windows tools.</p>
-
-  <h2>10. Changes to this policy</h2>
-  <p>If a future version of WinClean Pro changes how it handles data — for example, if we add an optional update-check feature — we will update this page and the date above before that version ships, and the new policy will apply from that version onward.</p>
-
-  <h2>11. Contact</h2>
-  <p>Questions about this policy: <a href="mailto:info@zevoratech.in">info@zevoratech.in</a><br>
-  ZevoraTech · <a href="https://www.zevoratech.in">www.zevoratech.in</a></p>
-
-  <p class="foot-note">This policy applies to WinClean Pro only. Our other apps, including NetScope and Zevora Sensor Lab, have their own separate privacy policies — see the <a href="privacy-policy.html">privacy policy index</a> on our website.</p>
+  <div class="card">
+    <h2>8. Contact</h2>
+    <p>Questions about this policy or about privacy in WinClean Pro:</p>
+    <p>ZevoraTech<br><a href="mailto:info@zevoratech.in">info@zevoratech.in</a><br><a href="https://zevoratech.in">https://zevoratech.in</a></p>
+  </div>
 </main>
+<footer>© ZevoraTech · <a href="privacy-policy.html">Site Privacy Policy</a></footer>
 </body>
 </html>
